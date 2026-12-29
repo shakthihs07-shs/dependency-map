@@ -2,9 +2,9 @@
 
 Switch off one IT provider and see who loses email or their website.
 
-I checked 4,936 German hospital sites, energy grid operators, banks, insurers and universities on 29 December 2026, using only public internet records. The page is in [`docs/`](docs/index.html).
+I checked 4,936 German hospital sites, energy grid operators, banks, insurers and universities on 29 December 2026, using only public internet records. **[Open the live page](https://shakthihs07-shs.github.io/dependency-map/)**
 
-![The page with Microsoft switched off](docs/page.png)
+[![The page with Microsoft switched off](docs/page.png)](https://shakthihs07-shs.github.io/dependency-map/)
 
 ## What I found
 
