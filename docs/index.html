@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Switch off one IT provider and see how many German hospitals, energy grid operators, banks, insurers and universities would lose email or their website.">
+<title>Germany's digital dependency map</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header>
+<h1>Switch off one provider. Who goes quiet?</h1>
+<p id="scope">Loading the data.</p>
+</header>
+<main>
+<section class="controls" aria-label="Simulation">
+<label>Provider that fails <select id="provider"></select></label>
+<fieldset><legend>What stops</legend>
+<label><input type="radio" name="service" value="2" checked> Either</label>
+<label><input type="radio" name="service" value="0"> Email</label>
+<label><input type="radio" name="service" value="1"> Website</label>
+</fieldset>
+</section>
+<p id="answer" aria-live="polite"></p>
+<div class="grid">
+<section>
+<h2>Where</h2>
+<p class="note">Hospitals and energy grid operators by postcode region. Circle area is the number of organisations.</p>
+<p class="legend"><span class="key all"></span>All <span class="key hit"></span>Affected</p>
+<svg id="map" role="img" aria-label="Map of Germany with affected organisations by postcode region. The same numbers are in the table below."></svg>
+</section>
+<div>
+<section>
+<h2>Which sectors</h2>
+<div id="sectors" class="bars"></div>
+</section>
+<section>
+<h2>Largest single points of failure</h2>
+<p class="note">Choose one to switch it off.</p>
+<div id="rank" class="bars"></div>
+</section>
+</div>
+</div>
+<details><summary>Table by postcode region</summary><div class="scroll"><table><thead><tr><th scope="col">Postcodes</th><th scope="col">All</th><th scope="col">Affected</th></tr></thead><tbody id="rows"></tbody></table></div></details>
+<section class="limits">
+<h2>What this does not show</h2>
+<ul>
+<li>It covers email and websites. It says nothing about medical care, power supply or payments.</li>
+<li>Public records show who a domain depends on, not backup plans. Real outages also rarely stop a whole provider.</li>
+<li>For savings and cooperative banks, a shared IT company is a deliberate choice, not a mistake.</li>
+<li>Hospitals are counted by site, and one operator can run many sites. Banks, insurers and universities come from Wikidata, so their lists are incomplete.</li>
+<li>Services hidden from public records are missed, so most numbers are a lower limit.</li>
+</ul>
+<p>No organisation is named here. <a href="https://github.com/shakthihs07-shs/dependency-map">Code and method</a>. Hospital list: Statistische Ämter des Bundes und der Länder. Grid operators: Marktstammdatenregister, Bundesnetzagentur. Postcodes: <a href="https://www.geonames.org">GeoNames</a>, CC BY 4.0. Other lists: Wikidata.</p>
+</section>
+</main>
+<div id="tip" role="status" hidden></div>
+</body>
+</html>
