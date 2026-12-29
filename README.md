@@ -44,6 +44,10 @@ So a second name server company is the easy first step, but it does not replace 
 
 Further reading: [BSI Standard 200-4](https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/IT-Grundschutz/BSI-Standards/BSI-Standard-200-4-Business-Continuity-Management/bsi-standard-200-4_Business_Continuity_Management_node.html) on emergency planning, [NIS2, Article 21](https://eur-lex.europa.eu/eli/dir/2022/2555/2022-12-27/eng) on continuity and supplier risk, [RFC 2182](https://www.rfc-editor.org/rfc/rfc2182) on separate name servers, and [RFC 5321, section 4.5.4.1](https://www.rfc-editor.org/rfc/rfc5321#section-4.5.4.1) on how long senders retry.
 
+## Example: supplier risk assessment
+
+What would a hospital do with this? The [example assessment](https://shakthihs07-shs.github.io/dependency-map/risk-assessment.html) ([PDF, two pages](docs/risk-assessment.pdf)) covers a fictional 420-bed hospital: four suppliers, six rated risks, eight measures with owners and deadlines, and the risk that remains. It maps to ISO/IEC 27001:2022, the German NIS2 law (BSIG) and the rules for hospitals (SGB V). The hospital and all ratings are invented.
+
 ## How it decides
 
 - **Email stops** if every mail server depends on the provider, by its name or its network, or if the mailboxes are at Microsoft.
