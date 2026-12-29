@@ -20,6 +20,30 @@ The 823 hospital sites use only 327 different web domains, because large hospita
 
 Finanz Informatik and Atruvia are the shared IT companies of the savings banks and cooperative banks. That is a deliberate choice, not a mistake.
 
+## What to do about it
+
+3,245 of the 4,936 organisations (66%) have all name servers for their email domain at one company. If it fails, both email and website can disappear, even when their own servers still run.
+
+| | Before | On the day |
+|---|---|---|
+| **Name servers** | Add name servers at a second company and keep both in step. Make sure the registrar login works without the first provider. | The second company keeps answering. |
+| **Email** | Set up emergency mailboxes with another provider. Keep key phone numbers on paper. | Point the mail record to them. Most senders keep trying for days. |
+| **Website** | Keep a simple copy with emergency contacts at another host. Set a short lifetime on the address record. | Point the address to the copy. |
+
+The simulation also measures the first measure. Share of affected organisations that would lose nothing with a second name server company:
+
+| If this provider fails | Would lose nothing |
+|---|---|
+| InterNetX | 199 of 212 (94%) |
+| Host Europe / GoDaddy | 253 of 473 (53%) |
+| IONOS | 202 of 492 (41%) |
+| Hetzner | 108 of 1,149 (9%) |
+| Microsoft | 9 of 1,018 (1%) |
+
+So a second name server company is the easy first step, but it does not replace a second place for email and the website. These are general measures. I have not tested them at any of these organisations.
+
+Further reading: [BSI Standard 200-4](https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/IT-Grundschutz/BSI-Standards/BSI-Standard-200-4-Business-Continuity-Management/bsi-standard-200-4_Business_Continuity_Management_node.html) on emergency planning, [NIS2, Article 21](https://eur-lex.europa.eu/eli/dir/2022/2555/2022-12-27/eng) on continuity and supplier risk, [RFC 2182](https://www.rfc-editor.org/rfc/rfc2182) on separate name servers, and [RFC 5321, section 4.5.4.1](https://www.rfc-editor.org/rfc/rfc5321#section-4.5.4.1) on how long senders retry.
+
 ## How it decides
 
 - **Email stops** if every mail server depends on the provider, by its name or its network, or if the mailboxes are at Microsoft.

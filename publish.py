@@ -38,7 +38,7 @@ def main():
     rows = {r["domain"]: r for r in json.load(open("private/dns.json", encoding="utf-8"))}
     places = regions()
     totals, beds, region_totals = collections.Counter(), 0, collections.Counter()
-    found = collections.defaultdict(lambda: {"domains": set(), "sectors": collections.defaultdict(lambda: [0, 0, 0]), "beds": [0, 0, 0], "regions": collections.defaultdict(lambda: [0, 0, 0])})
+    found = collections.defaultdict(lambda: {"domains": set(), "sectors": collections.defaultdict(lambda: [0, 0, 0]), "beds": [0, 0, 0], "dns": [0, 0, 0], "regions": collections.defaultdict(lambda: [0, 0, 0])})
     for o in organisations():
         region = (o["postcode"] or "")[:2]
         region = region if region in places else None
@@ -47,16 +47,19 @@ def main():
         if region:
             region_totals[region] += 1
         need = {k: v or set() for k, v in simulate.needs(o, rows).items()}
+        kept = {k: v or set() for k, v in simulate.needs(o, rows, second_dns=True).items()}
         for company in need["mail"] | need["web"]:
             hit = [company in need["mail"], company in need["web"], True]
+            still = [company in kept["mail"], company in kept["web"], company in kept["mail"] | kept["web"]]
             p = found[company]
             p["domains"].add(o["mail"])
             for i in range(3):
                 p["sectors"][o["sector"]][i] += hit[i]
+                p["dns"][i] += hit[i] and not still[i]
                 p["beds"][i] += hit[i] * o.get("beds", 0)
                 if region:
                     p["regions"][region][i] += hit[i]
-    named = {c: {"sectors": p["sectors"], "beds": p["beds"], "regions": {r: hide(n) for r, n in sorted(p["regions"].items())}}
+    named = {c: {"sectors": p["sectors"], "beds": p["beds"], "dns": p["dns"], "regions": {r: hide(n) for r, n in sorted(p["regions"].items())}}
              for c, p in sorted(found.items()) if len(p["domains"]) >= SMALLEST}
     shapes = []
     for f in json.load(open("private/states.json", encoding="utf-8"))["features"]:

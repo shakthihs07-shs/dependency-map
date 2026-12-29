@@ -38,6 +38,12 @@ class Simulation(unittest.TestCase):
     def test_content_network_beats_the_address_next_to_me(self):
         self.assertEqual(s.website(row(web_networks=[[9498, "BHARTI Airtel, IN"]], reverse=["a23.deploy.static.akamaitechnologies.com"])), {"Akamai"})
 
+    def test_second_name_server_provider_helps_only_against_that_failure(self):
+        rows = {"klinik.de": row(mx=[(10, "mx.klinik.de")], mail_networks={"mx.klinik.de": [STRATO]}, ns=["a.ns14.net", "b.ns14.net"], web_networks=[HETZNER])}
+        klinik = {"mail": "klinik.de", "web": "klinik.de"}
+        self.assertEqual(s.needs(klinik, rows), {"mail": {"Strato", "InterNetX"}, "web": {"Hetzner", "InterNetX"}})
+        self.assertEqual(s.needs(klinik, rows, second_dns=True), {"mail": {"Strato"}, "web": {"Hetzner"}})
+
     def test_switch_off_counts_each_service(self):
         group = [{"mail": {"Microsoft"}, "web": set()}, {"mail": None, "web": {"Microsoft"}}, {"mail": set(), "web": set()}]
         self.assertEqual(s.switch_off("Microsoft", group), {"mail": 1, "web": 1})

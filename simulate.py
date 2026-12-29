@@ -67,8 +67,11 @@ def website(row):
     return ({alias} - {None} or networks(row.get("web_networks", []))) | names(row)
 
 
-def needs(organisation, rows):
+def needs(organisation, rows, second_dns=False):
+    """second_dns: as if every organisation also had name servers at another company."""
     m, w = rows[organisation["mail"]], rows[organisation["web"]]
+    if second_dns:
+        m, w = {**m, "ns": []}, {**w, "ns": []}
     return {"mail": mail(m) if records(m, "mx") else None, "web": website(w) if records(w, "a") else None}
 
 

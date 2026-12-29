@@ -27,6 +27,8 @@ button.bar{cursor:pointer}button.bar:hover{background:#16203a}button[aria-presse
 .bar b{font-weight:600;font-variant-numeric:tabular-nums}
 .bar svg{grid-column:1/-1;width:100%;height:8px;display:block}
 .track{fill:#1a2440}.fill{fill:var(--hit)}
+.help h3{font-size:1rem;margin:0 0 6px}.help #saved{font-size:1.1rem;max-width:60ch}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:6px 28px;margin-top:14px}
 details{margin:4px 0 26px}summary{cursor:pointer;padding:8px 0}
 .scroll{overflow-x:auto}table{border-collapse:collapse;font-variant-numeric:tabular-nums}
 th,td{text-align:right;padding:5px 18px 5px 0;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}

@@ -46,6 +46,9 @@ fetch('data.json').then(a => { if (!a.ok) throw a.status; return a.json() }).the
     const name = picker.value, p = data.providers[name], service = +document.querySelector('[name=service]:checked').value, total = sum(name, service);
     $('answer').textContent = `If ${name} fails, ${n(total)} of ${n(everyone)} lose ${LOST[service]}. ` +
       (p.beds[service] ? `That includes hospitals with ${n(p.beds[service])} beds, ${Math.round(100 * p.beds[service] / data.beds)}% of the total.` : 'No hospital is affected.');
+    $('help').textContent = `What helps if ${name} fails`;
+    $('saved').textContent = p.dns[service] ? `With name servers at a second company, ${n(p.dns[service])} of these ${n(total)} would keep ${['email', 'their website', 'email and website'][service]}.` + (p.dns[service] < total ? ` The others also need a second place for ${['email', 'the website', 'email or the website'][service]}.` : '')
+      : `A second name server company alone would not help here. These organisations need a second place for ${['email', 'the website', 'email or the website'][service]}.`;
     $('sectors').replaceChildren(...Object.keys(NAMES).map(s => {
       const hit = (p.sectors[s] || [0, 0, 0])[service], of = data.totals[s];
       return bar('div', NAMES[s], hit, of, `${n(hit)} of ${n(of)} (${Math.round(100 * hit / of)}%)`);
