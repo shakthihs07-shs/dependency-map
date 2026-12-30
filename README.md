@@ -2,11 +2,11 @@
 
 Switch off one IT provider and see who loses email or their website.
 
-I checked 4,936 German hospital sites, energy grid operators, banks, insurers and universities on 29 December 2026, using only public internet records. **[Open the live page](https://shakthihs07-shs.github.io/dependency-map/)**
+The map covers 4,936 German hospital sites, energy grid operators, banks, insurers and universities, checked on 29 December 2026 using only public internet records. **[Open the live page](https://shakthihs07-shs.github.io/dependency-map/)**
 
 [![The page with Microsoft switched off](docs/page.png)](https://shakthihs07-shs.github.io/dependency-map/)
 
-## What I found
+## Findings
 
 | If this provider fails | This stops | For |
 |---|---|---|
@@ -40,7 +40,7 @@ The simulation also measures the first measure. Share of affected organisations 
 | Hetzner | 108 of 1,149 (9%) |
 | Microsoft | 9 of 1,018 (1%) |
 
-So a second name server company is the easy first step, but it does not replace a second place for email and the website. These are general measures. I have not tested them at any of these organisations.
+So a second name server company is the easy first step, but it does not replace a second place for email and the website. These are general measures. They have not been tested at any of these organisations.
 
 Further reading: [BSI Standard 200-4](https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/IT-Grundschutz/BSI-Standards/BSI-Standard-200-4-Business-Continuity-Management/bsi-standard-200-4_Business_Continuity_Management_node.html) on emergency planning, [NIS2, Article 21](https://eur-lex.europa.eu/eli/dir/2022/2555/2022-12-27/eng) on continuity and supplier risk, [RFC 2182](https://www.rfc-editor.org/rfc/rfc2182) on separate name servers, and [RFC 5321, section 4.5.4.1](https://www.rfc-editor.org/rfc/rfc5321#section-4.5.4.1) on how long senders retry.
 
@@ -58,11 +58,11 @@ One server somewhere else is enough to count as safe. The rules are in [`simulat
 
 ## What broke
 
-- **I checked only the first mail server.** 2,022 domains have several under one name, so outages were overstated. Now every server is checked. Hospitals that lose email with Deutsche Telekom fell from 421 to 397.
+- **At first, only the first mail server was checked.** 2,022 domains have several under one name, so outages were overstated. Now every server is checked. Hospitals that lose email with Deutsche Telekom fell from 421 to 397.
 - **An Indian telecom company seemed to host German hospitals.** Content networks answer from a server near the person asking. The reverse name shows the real operator, Akamai.
 - **Amazon was undercounted.** Its name servers use hundreds of domains. They now count as one company.
 
-Each of these has a test. I also asked a second DNS service about 120 random domains, and the mail and name servers matched for all of them.
+Each of these has a test. A second DNS service was also asked about 120 random domains, and the mail and name servers matched for all of them.
 
 ## Limits
 
@@ -71,10 +71,10 @@ Each of these has a test. I also asked a second DNS service about 120 random dom
 - A provider can also be only the internet line in front of an organisation's own server.
 - Dependencies hidden from public records are missed. For example, a mail filter can hide where the mailboxes are.
 - Banks, insurers and universities come from Wikidata, so those lists are incomplete. Many cooperative banks are missing.
-- For 133 entries the official list had no usable email address, so I used the website's domain.
+- For 133 entries the official list had no usable email address, so the website's domain was used.
 - It is one day's picture.
 
-I publish totals only. No organisation is named, regional counts of one or two are hidden, and a provider appears only if at least 15 email domains depend on it.
+Only totals are published. No organisation is named, regional counts of one or two are hidden, and a provider appears only if at least 15 email domains depend on it.
 
 ## Run it
 
